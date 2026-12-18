@@ -1,11 +1,11 @@
-# Julklappsrim – en skill för Claude
+# Julklappsrim – en Agent Skill för svenska julklappsrim
 
-En [Agent Skill](https://code.claude.com/docs/en/skills) som får Claude att skriva julklappsrim på svenska som faktiskt håller: rena rim, jämn takt och ledtrådar som inte avslöjar vad som ligger i paketet.
+En [Agent Skill](https://agentskills.io) som får Claude, Codex, Gemini, Copilot, Cursor och andra AI-assistenter att skriva julklappsrim på svenska som faktiskt håller: rena rim, jämn takt och ledtrådar som inte avslöjar vad som ligger i paketet.
 
 ```
 Du:     Julklappsrim till en kaffekvarn åt pappa som är morgontrött
 
-Claude: Klassiskt & klurigt
+AI:     Klassiskt & klurigt
         Ta denna i din högra hand,
         så blir det hårda fint som sand.
         Ett par varv runt, sen fyll din kopp –
@@ -19,7 +19,7 @@ Claude: Klassiskt & klurigt
 
 ## Vad den gör
 
-Du säger vad klappen är och gärna vem som ska få den. Claude svarar direkt med fyra varianter:
+Du säger vad klappen är och gärna vem som ska få den. Assistenten svarar direkt med fyra varianter:
 
 | Variant | Längd | Kännetecken |
 |---|---|---|
@@ -28,7 +28,7 @@ Du säger vad klappen är och gärna vem som ska få den. Claude svarar direkt m
 | **Med glimten i ögat** | 4 rader | Kärleksfull pik om mottagaren eller en ordvits |
 | **Dubbelbottnat & extra klurigt** | 4 rader | Passar både klappen och ett villospår, t.ex. kaffekvarn/pepparkvarn |
 
-Innan något visas prövar Claude varje vers mot en checklista:
+Innan något visas prövar assistenten varje vers mot en checklista:
 
 - **Avslöjar inte** – föremålet, delar av dess namn och direkta synonymer nämns aldrig.
 - **Rena rim** – bedöms efter uttal, inte stavning. *tät/rätt*, *sol/kol* och *ben/igen* godkänns inte.
@@ -39,23 +39,36 @@ Rader som inte håller skrivs om i tysthet. Du ser bara det färdiga resultatet,
 
 ## Installation
 
-### Claude Code – som plugin
+Skillen följer det öppna formatet [Agent Skills](https://agentskills.io) – en mapp med en `SKILL.md` – och fungerar därför i alla verktyg som stöder formatet. Börja med att hämta repot:
+
+```bash
+git clone https://github.com/mullweisser/julklappsrim-skill.git
+```
+
+Mappen som ska installeras är `julklappsrim-skill/skills/julklappsrim`.
+
+### Snabbast: skills-CLI (flera verktyg på en gång)
+
+```bash
+npx skills add mullweisser/julklappsrim-skill
+```
+
+Kommandot frågar vilka av dina installerade agenter som ska få skillen och lägger den på rätt ställe.
+
+### Claude Code
+
+Som plugin:
 
 ```
 /plugin marketplace add mullweisser/julklappsrim-skill
 /plugin install julklappsrim@julklappsrim-skill
 ```
 
-### Claude Code – manuellt
-
-Kopiera skill-mappen till din personliga skill-katalog (gäller alla projekt):
+Eller manuellt:
 
 ```bash
-git clone https://github.com/mullweisser/julklappsrim-skill.git
 cp -r julklappsrim-skill/skills/julklappsrim ~/.claude/skills/
 ```
-
-Vill du bara ha den i ett visst projekt, kopiera till `.claude/skills/` i projektets rot i stället.
 
 ### Claude-appen (claude.ai, dator och mobil)
 
@@ -64,13 +77,45 @@ Vill du bara ha den i ett visst projekt, kopiera till `.claude/skills/` i projek
    cd julklappsrim-skill/skills
    zip -r julklappsrim.zip julklappsrim
    ```
-2. Ladda upp `julklappsrim.zip` under skills i Claudes inställningar och slå på den.
+2. Ladda upp `julklappsrim.zip` under skills i inställningarna och slå på den.
 
 Zip-filen ska innehålla mappen `julklappsrim/` med `SKILL.md` direkt i den.
 
+### Andra verktyg med stöd för Agent Skills
+
+Kopiera mappen `skills/julklappsrim` till verktygets skill-katalog:
+
+| Verktyg | För alla projekt | För ett projekt |
+|---|---|---|
+| OpenAI Codex CLI | `~/.codex/skills/` | `.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
+| GitHub Copilot (VS Code, CLI) | `~/.copilot/skills/` | `.github/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
+| Övriga | – | `.agents/skills/` |
+
+Exempel:
+
+```bash
+mkdir -p ~/.gemini/skills
+cp -r julklappsrim-skill/skills/julklappsrim ~/.gemini/skills/
+```
+
+Sökvägarna ändras ibland mellan versioner – stämmer de inte, titta i verktygets dokumentation om skills. Flera av verktygen läser också `.claude/skills/` och `.agents/skills/`.
+
+### Verktyg utan stöd för skills (ChatGPT, Gemini-appen, Copilot Chat, lokala modeller m.fl.)
+
+Skillen är vanlig text och går att använda som instruktion i vilken språkmodell som helst:
+
+- **Custom GPT, Gem eller projekt:** klistra in innehållet i `SKILL.md` (allt under raden `---`) som instruktioner, och ladda upp `references/rimguide.md` och `references/exempel.md` som kunskapsfiler.
+- **Enstaka chatt:** klistra in `SKILL.md` i början av samtalet och skriv sedan vad klappen är.
+- **API eller lokal modell:** använd `SKILL.md` som systemprompt. Lägg gärna till `rimguide.md` sist i prompten, eftersom modellen inte kan öppna filen själv.
+
+Resultatet beror på modellen. Svenskt uttal och takt är svårt, så en starkare modell ger märkbart renare rim.
+
 ## Användning
 
-Skillen aktiveras av sig själv när du ber om julklappsrim, paketrim, klapprim eller en vers till en julklapp. I Claude Code kan du också anropa den direkt med `/julklappsrim`.
+Skillen aktiveras av sig själv när du ber om julklappsrim, paketrim, klapprim eller en vers till en julklapp. I Claude Code kan du också anropa den direkt med `/julklappsrim`; flera andra verktyg har motsvarande kommandon.
 
 Exempel på vad du kan skriva:
 
