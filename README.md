@@ -1,6 +1,6 @@
 # Julklappsrim – en Agent Skill för svenska julklappsrim
 
-En [Agent Skill](https://agentskills.io) som får Claude, ChatGPT, Codex, Gemini, Copilot, Cursor och andra AI-assistenter att skriva julklappsrim på svenska som faktiskt håller: rena rim, jämn takt och ledtrådar som inte avslöjar vad som ligger i paketet.
+En [Agent Skill](https://agentskills.io) som får Claude, ChatGPT, Codex, Gemini, Grok, Copilot, Cursor och andra AI-assistenter att skriva julklappsrim på svenska som faktiskt håller: rena rim, jämn takt och ledtrådar som inte avslöjar vad som ligger i paketet.
 
 ```
 Du:     Julklappsrim till en kaffekvarn åt pappa som är morgontrött
@@ -39,7 +39,7 @@ Rader som inte håller skrivs om i tysthet. Du ser bara det färdiga resultatet,
 
 ## Installation
 
-Skillen följer det öppna formatet [Agent Skills](https://agentskills.io) – en mapp med en `SKILL.md` – och fungerar därför i alla verktyg som stöder formatet. Börja med att hämta repot:
+Skillen följer det öppna formatet [Agent Skills](https://agentskills.io) – en mapp med en `SKILL.md` – och fungerar därför i alla verktyg som stöder formatet. För allt utom skills-CLI och Claude Code-pluginet behöver du först hämta repot:
 
 ```bash
 git clone https://github.com/mullweisser/julklappsrim-skill.git
@@ -53,7 +53,7 @@ Mappen som ska installeras är `julklappsrim-skill/skills/julklappsrim`.
 npx skills add mullweisser/julklappsrim-skill
 ```
 
-Kommandot frågar vilka av dina installerade agenter som ska få skillen och lägger den på rätt ställe.
+Kommandot frågar vilka av dina agenter som ska få skillen och lägger den på rätt ställe. Som standard installeras den i det aktuella projektet – lägg till `-g` för att få den i alla projekt, och `-a <agent>` för att välja agent direkt (t.ex. `-a claude-code`).
 
 ### Claude Code
 
@@ -77,9 +77,9 @@ cp -r julklappsrim-skill/skills/julklappsrim ~/.claude/skills/
    cd julklappsrim-skill/skills
    zip -r julklappsrim.zip julklappsrim
    ```
-2. Ladda upp `julklappsrim.zip` under skills i inställningarna och slå på den.
+2. Gå till **Customize → Skills**, klicka på **+**, välj **Create skill** och sedan **Upload a skill**, och välj `julklappsrim.zip`.
 
-Zip-filen ska innehålla mappen `julklappsrim/` med `SKILL.md` direkt i den.
+Zip-filen ska innehålla mappen `julklappsrim/` med `SKILL.md` i – en zip med `SKILL.md` direkt i roten känns inte igen. Skills kräver att kodkörning och filskapande är påslaget under **Settings → Capabilities**.
 
 ### ChatGPT
 
@@ -96,7 +96,8 @@ Kopiera mappen `skills/julklappsrim` till verktygets skill-katalog:
 |---|---|---|
 | OpenAI Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
-| GitHub Copilot (VS Code, CLI) | `~/.copilot/skills/` | `.github/skills/` |
+| Grok Build | `~/.grok/skills/` | `.grok/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` (bara CLI och coding agent) | `.github/skills/` |
 | Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
 | Övriga | – | `.agents/skills/` |
@@ -108,13 +109,13 @@ mkdir -p ~/.gemini/skills
 cp -r julklappsrim-skill/skills/julklappsrim ~/.gemini/skills/
 ```
 
-Sökvägarna ändras ibland mellan versioner – stämmer de inte, titta i verktygets dokumentation om skills. Flera av verktygen läser också `.claude/skills/` och `.agents/skills/`.
+Sökvägarna är hämtade ur respektive verktygs dokumentation i december 2026, men de ändras ibland mellan versioner – dyker skillen inte upp, titta i verktygets dokumentation om skills. Flera av verktygen (bl.a. Copilot, OpenCode och Grok Build) läser också `.claude/skills/` eller `.agents/skills/`, så en installation för Claude Code kan räcka.
 
-### Verktyg utan stöd för skills (Gemini-appen, lokala modeller, ChatGPT utan skills m.fl.)
+### Chattappar och modeller utan stöd för skills
 
-Skillen är vanlig text och går att använda som instruktion i vilken språkmodell som helst:
+Gäller till exempel Gemini-appen, Grok-appen, lokala modeller och ChatGPT-abonnemang utan skills. Skillen är vanlig text och går att använda som instruktion i vilken språkmodell som helst:
 
-- **Custom GPT, Gem eller projekt:** klistra in innehållet i `SKILL.md` (allt under raden `---`) som instruktioner, och ladda upp `references/rimguide.md` och `references/exempel.md` som kunskapsfiler.
+- **Custom GPT, Gem eller projekt (ChatGPT, Gemini, Grok, Claude):** klistra in innehållet i `SKILL.md` (allt under raden `---`) som instruktioner, och ladda upp `references/rimguide.md` och `references/exempel.md` som kunskapsfiler.
 - **Enstaka chatt:** klistra in `SKILL.md` i början av samtalet och skriv sedan vad klappen är.
 - **API eller lokal modell:** använd `SKILL.md` som systemprompt. Lägg gärna till `rimguide.md` sist i prompten, eftersom modellen inte kan öppna filen själv.
 
