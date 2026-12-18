@@ -1,6 +1,6 @@
 # Julklappsrim – en Agent Skill för svenska julklappsrim
 
-En [Agent Skill](https://agentskills.io) som får Claude, Codex, Gemini, Copilot, Cursor och andra AI-assistenter att skriva julklappsrim på svenska som faktiskt håller: rena rim, jämn takt och ledtrådar som inte avslöjar vad som ligger i paketet.
+En [Agent Skill](https://agentskills.io) som får Claude, ChatGPT, Codex, Gemini, Copilot, Cursor och andra AI-assistenter att skriva julklappsrim på svenska som faktiskt håller: rena rim, jämn takt och ledtrådar som inte avslöjar vad som ligger i paketet.
 
 ```
 Du:     Julklappsrim till en kaffekvarn åt pappa som är morgontrött
@@ -81,13 +81,20 @@ cp -r julklappsrim-skill/skills/julklappsrim ~/.claude/skills/
 
 Zip-filen ska innehålla mappen `julklappsrim/` med `SKILL.md` direkt i den.
 
+### ChatGPT
+
+1. Packa skill-mappen som en zip-fil på samma sätt som för Claude-appen ovan.
+2. Gå till **Skills → Create → Upload from your computer** och välj `julklappsrim.zip`.
+
+ChatGPT skannar skillen innan den blir tillgänglig. Skills finns inte i alla abonnemang, och personliga skills synkas inte automatiskt mellan skrivbordsappen och webb/mobil – lägg till den på båda ställena om du vill ha den överallt.
+
 ### Andra verktyg med stöd för Agent Skills
 
 Kopiera mappen `skills/julklappsrim` till verktygets skill-katalog:
 
 | Verktyg | För alla projekt | För ett projekt |
 |---|---|---|
-| OpenAI Codex CLI | `~/.codex/skills/` | `.agents/skills/` |
+| OpenAI Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
 | GitHub Copilot (VS Code, CLI) | `~/.copilot/skills/` | `.github/skills/` |
 | Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
@@ -103,7 +110,7 @@ cp -r julklappsrim-skill/skills/julklappsrim ~/.gemini/skills/
 
 Sökvägarna ändras ibland mellan versioner – stämmer de inte, titta i verktygets dokumentation om skills. Flera av verktygen läser också `.claude/skills/` och `.agents/skills/`.
 
-### Verktyg utan stöd för skills (ChatGPT, Gemini-appen, Copilot Chat, lokala modeller m.fl.)
+### Verktyg utan stöd för skills (Gemini-appen, lokala modeller, ChatGPT utan skills m.fl.)
 
 Skillen är vanlig text och går att använda som instruktion i vilken språkmodell som helst:
 
