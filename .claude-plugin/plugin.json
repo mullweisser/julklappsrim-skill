@@ -1,0 +1,8 @@
+{
+  "name": "julklappsrim",
+  "description": "Skriver kluriga, rytmiska och personliga julklappsrim på svenska – med rena rim, jämn takt och ledtrådar som inte avslöjar klappen.",
+  "version": "1.0.0",
+  "author": { "name": "mullweisser" },
+  "repository": "https://github.com/mullweisser/julklappsrim-skill",
+  "keywords": ["julklappsrim", "jul", "rim", "svenska", "skill"]
+}
