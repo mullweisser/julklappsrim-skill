@@ -1,0 +1,11 @@
+{
+  "name": "julklappsrim-skill",
+  "owner": { "name": "mullweisser" },
+  "plugins": [
+    {
+      "name": "julklappsrim",
+      "source": "./",
+      "description": "Skriver kluriga, rytmiska och personliga julklappsrim på svenska."
+    }
+  ]
+}
